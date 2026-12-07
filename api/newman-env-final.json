@@ -1,0 +1,124 @@
+{
+  "id": "42b05e17-d6de-4694-9a8d-8abfd52d7efa",
+  "name": "Atlas CI",
+  "values": [
+    {
+      "type": "any",
+      "value": "http://localhost:4450",
+      "key": "base_url"
+    },
+    {
+      "type": "any",
+      "value": "admin",
+      "key": "admin_user"
+    },
+    {
+      "type": "any",
+      "value": "admin",
+      "key": "admin_pass"
+    },
+    {
+      "type": "any",
+      "value": "editor",
+      "key": "editor_user"
+    },
+    {
+      "type": "any",
+      "value": "editor",
+      "key": "editor_pass"
+    },
+    {
+      "type": "any",
+      "value": "your-secret-key-change-in-production",
+      "key": "jwt_secret_publico"
+    },
+    {
+      "type": "any",
+      "value": "999999",
+      "key": "contrato_anon_id"
+    },
+    {
+      "type": "any",
+      "value": "6",
+      "key": "cliente_editor_id"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvSWQiOiIxIiwibm9tYnJlVXN1YXJpbyI6ImFkbWluIiwiZW1wcmVzYVVzdWFyaW9JZCI6IjEiLCJlbXByZXNhSWQiOiIxIiwiaWF0IjoxNzk2NjcwNDgyLCJleHAiOjE3OTY2Nzc2ODJ9.ZMyrcvIbnoOhuB3lQfoLeHW8LjHiwnyIu_OK7V-Z7hQ",
+      "key": "token_admin"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvSWQiOiIyIiwibm9tYnJlVXN1YXJpbyI6ImVkaXRvciIsImVtcHJlc2FVc3VhcmlvSWQiOiIyIiwiZW1wcmVzYUlkIjoiMSIsImlhdCI6MTc5NjY3MDQ4NiwiZXhwIjoxNzk2Njc3Njg2fQ.tpmHSXrYzCjNBNQupIvppyoOtobNJ8cTgrsZwli3NYs",
+      "key": "token_editor"
+    },
+    {
+      "type": "any",
+      "value": "qa_empresa_b_1796670486592",
+      "key": "b_user"
+    },
+    {
+      "type": "any",
+      "value": "Qa#Atlas2026!",
+      "key": "b_pass"
+    },
+    {
+      "type": "any",
+      "value": 1796670486592,
+      "key": "b_sufijo"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvSWQiOiIzIiwibm9tYnJlVXN1YXJpbyI6InFhX2VtcHJlc2FfYl8xNzk2NjcwNDg2NTkyIiwiZW1wcmVzYVVzdWFyaW9JZCI6IjMiLCJlbXByZXNhSWQiOiIyIiwiaWF0IjoxNzk2NjcwNDkwLCJleHAiOjE3OTY2Nzc2OTB9.DVCPNRr0YzjSRs4lEHZDdstPXp6Jvq3nFe_iXbgTBUY",
+      "key": "token_b"
+    },
+    {
+      "type": "any",
+      "value": 1796670498683,
+      "key": "sufijo"
+    },
+    {
+      "type": "any",
+      "value": "3",
+      "key": "cliente_id"
+    },
+    {
+      "type": "any",
+      "value": "3",
+      "key": "contrato_id"
+    },
+    {
+      "type": "any",
+      "value": "5",
+      "key": "cliente_del_id"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvSWQiOjEsIm5vbWJyZVVzdWFyaW8iOiJhdGFjYW50ZSIsImVtcHJlc2FVc3VhcmlvSWQiOjEsImVtcHJlc2FJZCI6MSwiaWF0IjoxNzk2NjcwNTE0fQ.DNs2yjG61cpQLnHyGYMzh7pLpOVR99LCfsV23xzOmbI",
+      "key": "token_forjado"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1c3VhcmlvSWQiOjEsIm5vbWJyZVVzdWFyaW8iOiJhdGFjYW50ZSIsImVtcHJlc2FVc3VhcmlvSWQiOjEsImVtcHJlc2FJZCI6MSwiaWF0IjoxNzk2NjcwNTE0fQ.",
+      "key": "token_none"
+    },
+    {
+      "type": "any",
+      "value": "qa_debil_1796670518947",
+      "key": "weak"
+    },
+    {
+      "type": "any",
+      "value": "6",
+      "key": "contrato_del_id"
+    },
+    {
+      "type": "any",
+      "value": "qa_escalada_1796670523191",
+      "key": "esc"
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-12-07T19:08:59.567Z",
+  "_postman_exported_using": "Newman/6.2.3"
+}

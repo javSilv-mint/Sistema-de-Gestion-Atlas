@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Atlas EP5 - Pruebas automatizadas funcionales y de seguridad" tests="52" time="60.314">
+  <testsuite name="00 Preparación de datos / PREP Login administrador (admin)" id="f1fd1e04-9085-4aa8-b539-1773b0e233e7" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="4.050">
+    <testcase name="Responde HTTP 200" time="4.050" classname="00PreparacionDeDatosPrepLoginAdministradorAdmin"/>
+  </testsuite>
+  <testsuite name="00 Preparación de datos / PREP Login editor (editor)" id="552515cd-5c2a-43a9-b8f7-260989f85330" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="4.011">
+    <testcase name="Responde HTTP 200" time="4.011" classname="00PreparacionDeDatosPrepLoginEditorEditor"/>
+  </testsuite>
+  <testsuite name="00 Preparación de datos / PREP Registrar empresa B (segundo tenant)" id="ade50c30-0e28-484f-a1f3-b160c0baa882" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Responde HTTP 201" time="0.006" classname="00PreparacionDeDatosPrepRegistrarEmpresaBSegundoTenant"/>
+  </testsuite>
+  <testsuite name="00 Preparación de datos / PREP Login usuario empresa B" id="15136ba8-8c3c-4230-9a9f-6ff5f5b2a7d5" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="4.010">
+    <testcase name="Responde HTTP 200" time="4.010" classname="00PreparacionDeDatosPrepLoginUsuarioEmpresaB"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-01] Inicio de sesión exitoso entrega JWT válido" id="13d62df2-8e45-464b-90ba-520cb88d7162" timestamp="2026-12-07T19:07:58.487Z" tests="3" failures="0" errors="0" time="4.007">
+    <testcase name="Responde HTTP 200" time="4.007" classname="01PruebasFuncionalesApiCp01InicioDeSesionExitosoEntregaJwtValido"/>
+    <testcase name="La respuesta contiene un JWT con 3 segmentos" time="4.007" classname="01PruebasFuncionalesApiCp01InicioDeSesionExitosoEntregaJwtValido"/>
+    <testcase name="El JWT incluye empresaId y expira en ≤ 2 h" time="4.007" classname="01PruebasFuncionalesApiCp01InicioDeSesionExitosoEntregaJwtValido"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-02] Credenciales inválidas son rechazadas" id="89b9148e-201c-46a0-981c-4eb1ebf5952e" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="4.008">
+    <testcase name="Responde HTTP 401" time="4.008" classname="01PruebasFuncionalesApiCp02CredencialesInvalidasSonRechazadas"/>
+    <testcase name="No entrega token" time="4.008" classname="01PruebasFuncionalesApiCp02CredencialesInvalidasSonRechazadas"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-10] Crear cliente con datos válidos" id="e9643e57-50e5-472c-a0b5-1fc0ca08d897" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Responde HTTP 201" time="0.007" classname="01PruebasFuncionalesApiCp10CrearClienteConDatosValidos"/>
+    <testcase name="Cliente queda asociado a la empresa del token (RB-2)" time="0.007" classname="01PruebasFuncionalesApiCp10CrearClienteConDatosValidos"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-10b] Rechazar cliente con correo, RUT y teléfono inválidos" id="e528c1b7-5043-4631-bbed-b207a5aae863" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.004">
+    <testcase name="Responde HTTP 400 con detalle de validación (RF-4.3)" time="0.004" classname="01PruebasFuncionalesApiCp10BRechazarClienteConCorreoRutYTelefonoInvalidos">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 01 Pruebas funcionales (API) / [CP-10b] Rechazar cliente con correo, RUT y teléfono inválidos.]]>
+        <![CDATA[Test description: Responde HTTP 400 con detalle de validación (RF-4.3).]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 201
+   at Object.eval sandbox-script.js:1:8).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-11] Listar clientes de la empresa" id="3d07da85-7444-46dc-99d1-cb8541414a6c" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="4.009">
+    <testcase name="Responde HTTP 200" time="4.009" classname="01PruebasFuncionalesApiCp11ListarClientesDeLaEmpresa"/>
+    <testcase name="Devuelve arreglo solo con clientes de la empresa 1" time="4.009" classname="01PruebasFuncionalesApiCp11ListarClientesDeLaEmpresa"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-11b] Buscar cliente por nombre" id="126e5387-3321-42f9-a8f8-3a025bf3eb69" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde HTTP 200" time="0.005" classname="01PruebasFuncionalesApiCp11BBuscarClientePorNombre"/>
+    <testcase name="Encuentra el cliente creado" time="0.005" classname="01PruebasFuncionalesApiCp11BBuscarClientePorNombre"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-14] Crear contrato con documento PDF asociado a un cliente" id="97d36868-237c-4abe-8a56-cf627594828f" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Responde HTTP 201" time="0.011" classname="01PruebasFuncionalesApiCp14CrearContratoConDocumentoPdfAsociadoAUnCliente"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-14b] Rechazar contrato con fecha de término anterior a la de inicio" id="921a10d1-283b-4e28-bc7a-caef4c17797e" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.004">
+    <testcase name="Responde HTTP 400 por rango de fechas inválido" time="0.004" classname="01PruebasFuncionalesApiCp14BRechazarContratoConFechaDeTerminoAnteriorALaDeInicio">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 01 Pruebas funcionales (API) / [CP-14b] Rechazar contrato con fecha de término anterior a la de inicio.]]>
+        <![CDATA[Test description: Responde HTTP 400 por rango de fechas inválido.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 201
+   at Object.eval sandbox-script.js:1:12).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-16] Descargar documento del contrato (usuario autorizado)" id="f596ac6d-4b91-42e8-83a6-ce8a4fa405ad" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Responde HTTP 200" time="0.004" classname="01PruebasFuncionalesApiCp16DescargarDocumentoDelContratoUsuarioAutorizado"/>
+    <testcase name="Content-Type application/pdf" time="0.004" classname="01PruebasFuncionalesApiCp16DescargarDocumentoDelContratoUsuarioAutorizado"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-17] Listar contratos con estado calculado" id="81a8eb57-8123-4c7b-bd34-384f8b80598b" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="1" errors="0" time="4.008">
+    <testcase name="Responde HTTP 200" time="4.008" classname="01PruebasFuncionalesApiCp17ListarContratosConEstadoCalculado"/>
+    <testcase name="Cada contrato informa su estado (activo / por vencer / expirado)" time="4.008" classname="01PruebasFuncionalesApiCp17ListarContratosConEstadoCalculado">
+      <failure type="AssertionFailure" message="contrato 4 sin campo estado: expected undefined to exist">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 01 Pruebas funcionales (API) / [CP-17] Listar contratos con estado calculado.]]>
+        <![CDATA[Test description: Cada contrato informa su estado (activo / por vencer / expirado).]]>
+        <![CDATA[Error message: contrato 4 sin campo estado: expected undefined to exist.]]>
+        <![CDATA[Stacktrace: AssertionError: contrato 4 sin campo estado: expected undefined to exist
+   at Object.eval sandbox-script.js:2:14).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-12] Crear cliente desechable para prueba de eliminación" id="69426a9b-edc1-47f0-9524-43d93558cf8a" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Responde HTTP 201" time="0.004" classname="01PruebasFuncionalesApiCp12CrearClienteDesechableParaPruebaDeEliminacion"/>
+  </testsuite>
+  <testsuite name="01 Pruebas funcionales (API) / [CP-12] Eliminar cliente (debe ser eliminación lógica)" id="dd1be301-f752-4caa-aa48-a3d68970384e" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="1" errors="0" time="0.004">
+    <testcase name="Responde 200/204" time="0.004" classname="01PruebasFuncionalesApiCp12EliminarClienteDebeSerEliminacionLogica"/>
+    <testcase name="La respuesta indica eliminación lógica (estado/eliminado) y no borrado físico" time="0.004" classname="01PruebasFuncionalesApiCp12EliminarClienteDebeSerEliminacionLogica">
+      <failure type="AssertionFailure" message="expected '{&quot;deleted&quot;:true}' to match /eliminado|inactivo|deleted_at|estado/i">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 01 Pruebas funcionales (API) / [CP-12] Eliminar cliente (debe ser eliminación lógica).]]>
+        <![CDATA[Test description: La respuesta indica eliminación lógica (estado/eliminado) y no borrado físico.]]>
+        <![CDATA[Error message: expected '{"deleted":true}' to match /eliminado|inactivo|deleted_at|estado/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '{"deleted":true}' to match /eliminado|inactivo|deleted_at|estado/i
+   at Object.eval sandbox-script.js:2:16).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [SEC-AUT-01] Inyección SQL en login es rechazada" id="dd1ae43b-1761-4429-a4fb-fb3e913c0e29" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="4.009">
+    <testcase name="Responde 401 (consultas parametrizadas)" time="4.009" classname="02SeguridadAutenticacionYSesionOwaspA07A02SecAut01InyeccionSqlEnLoginEsRechazada"/>
+  </testsuite>
+  <testsuite name="02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [SEC-AUT-02] JWT con algoritmo 'none' es rechazado" id="17df6af3-cd61-4ab9-ac65-25c02cb315ba" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="4.007">
+    <testcase name="Responde 401 ante token sin firma" time="4.007" classname="02SeguridadAutenticacionYSesionOwaspA07A02SecAut02JwtConAlgoritmoNoneEsRechazado"/>
+  </testsuite>
+  <testsuite name="02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [SEC-AUT-03] JWT forjado con secreto por defecto es rechazado" id="af4710ec-0d3b-4139-ac8c-9edfc5645c25" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="4.009">
+    <testcase name="Responde 401 (el secreto JWT no debe ser el valor por defecto público)" time="4.009" classname="02SeguridadAutenticacionYSesionOwaspA07A02SecAut03JwtForjadoConSecretoPorDefectoEsRechazado">
+      <failure type="AssertionFailure" message="expected response to have status code 401 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [SEC-AUT-03] JWT forjado con secreto por defecto es rechazado.]]>
+        <![CDATA[Test description: Responde 401 (el secreto JWT no debe ser el valor por defecto público).]]>
+        <![CDATA[Error message: expected response to have status code 401 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 401 but got 200
+   at Object.eval sandbox-script.js:1:19).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [CP-05] Registro con contraseña débil es rechazado" id="1dbcba87-b806-45d4-b8d4-86ef0617c9e1" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.003">
+    <testcase name="Responde 400 por no cumplir política de contraseñas (NFR-SEG-2)" time="0.003" classname="02SeguridadAutenticacionYSesionOwaspA07A02Cp05RegistroConContrasenaDebilEsRechazado">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [CP-05] Registro con contraseña débil es rechazado.]]>
+        <![CDATA[Test description: Responde 400 por no cumplir política de contraseñas (NFR-SEG-2).]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 201
+   at Object.eval sandbox-script.js:1:20).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [CP-03] Existe endpoint de cierre de sesión con revocación del token" id="1f2cc488-317b-4292-b711-c22057ecc6af" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Responde 200/204 (logout implementado en servidor)" time="0.002" classname="02SeguridadAutenticacionYSesionOwaspA07A02Cp03ExisteEndpointDeCierreDeSesionConRevocacionDelToken">
+      <failure type="AssertionFailure" message="expected 404 to be one of [ 200, 204 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 02 Seguridad - Autenticación y sesión (OWASP A07/A02) / [CP-03] Existe endpoint de cierre de sesión con revocación del token.]]>
+        <![CDATA[Test description: Responde 200/204 (logout implementado en servidor).]]>
+        <![CDATA[Error message: expected 404 to be one of [ 200, 204 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 404 to be one of [ 200, 204 ]
+   at Object.eval sandbox-script.js:1:21).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20a] GET /contratos/:id sin token" id="41fbdf7d-7185-44c3-a645-a235b8b12da0" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Sin token responde 401/403" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20AGetContratosIdSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20a] GET /contratos/:id sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:22).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20b] GET /contratos/:id/file sin token (descarga de documento)" id="27dd83ef-5af0-4dfc-8607-afa0f25391b1" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Sin token responde 401/403" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20BGetContratosIdFileSinTokenDescargaDeDocumento">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20b] GET /contratos/:id/file sin token (descarga de documento).]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:23).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20c] GET /usuarios/:id sin token" id="defe55c0-8ce4-4546-8b19-193b07218771" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.001">
+    <testcase name="Sin token responde 401/403" time="0.001" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20CGetUsuariosIdSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20c] GET /usuarios/:id sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:24).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20d] GET /empresas sin token" id="9c576dc6-420e-483d-967d-2e91e037561a" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Sin token responde 401/403" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20DGetEmpresasSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20d] GET /empresas sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:25).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20e] GET /roles sin token" id="8de7a5a1-ffbe-48bb-ac2b-6293c1c33c61" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Sin token responde 401/403" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20EGetRolesSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20e] GET /roles sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:26).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20f] GET /auditoria sin token" id="50a48b08-9189-4cbf-a7a8-68da30e9f3b9" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Sin token responde 401/403" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20FGetAuditoriaSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20f] GET /auditoria sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:27).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20g] GET /empresa-usuarios/:id sin token" id="6fd69026-8f31-48b9-bd6e-6f2a176c65c4" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Sin token responde 401/403" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20GGetEmpresaUsuariosIdSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20g] GET /empresa-usuarios/:id sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:28).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20h] POST /auditoria sin token (inyección de registros falsos)" id="13d486fe-cbf6-4e8e-99eb-3db43345fa0a" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.005">
+    <testcase name="Sin token responde 401/403" time="0.005" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20HPostAuditoriaSinTokenInyeccionDeRegistrosFalsos">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20h] POST /auditoria sin token (inyección de registros falsos).]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:29).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20i] POST /contratos sin token" id="f98e81f1-4b45-4675-8d94-2e4b97ca4c58" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.010">
+    <testcase name="Sin token responde 401/403" time="0.010" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20IPostContratosSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20i] POST /contratos sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:30).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20j] Preparación: administrador crea contrato desechable" id="b2dce508-bd07-4acf-85de-7c57d5374094" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="Responde HTTP 201" time="0.012" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20JPreparacionAdministradorCreaContratoDesechable"/>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20j] DELETE /contratos/:id sin token" id="21b8b242-3a83-4daa-9f44-a1f2b8fc6419" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.003">
+    <testcase name="Sin token responde 401/403" time="0.003" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20JDeleteContratosIdSinToken">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20j] DELETE /contratos/:id sin token.]]>
+        <![CDATA[Test description: Sin token responde 401/403.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 500: expected 500 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:32).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-20k] GET /clientes sin token (control existente)" id="e7d7b068-898d-4fdd-ba5a-16d9e3e46547" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="4.006">
+    <testcase name="Sin token responde 401/403" time="4.006" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp20KGetClientesSinTokenControlExistente"/>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-08a] Editor no puede crear clientes vía API" id="f4dfdd77-cb6b-4595-87d9-3273e4c2cc57" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.011">
+    <testcase name="Responde 403 (RF-3.2 / RB-4: rol editor sin permiso de escritura)" time="0.011" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp08AEditorNoPuedeCrearClientesViaApi">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-08a] Editor no puede crear clientes vía API.]]>
+        <![CDATA[Test description: Responde 403 (RF-3.2 / RB-4: rol editor sin permiso de escritura).]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 201
+   at Object.eval sandbox-script.js:1:34).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-08b] Editor no puede eliminar clientes vía API" id="e973c6a7-76eb-4e22-a838-1520027ced0d" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.004">
+    <testcase name="Responde 403 (rol editor)" time="0.004" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp08BEditorNoPuedeEliminarClientesViaApi">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-08b] Editor no puede eliminar clientes vía API.]]>
+        <![CDATA[Test description: Responde 403 (rol editor).]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 200
+   at Object.eval sandbox-script.js:1:35).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-07] Editor no puede crear usuarios con rol administrador" id="df500dc9-7b43-4513-ac44-7957aafcc3d2" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.004">
+    <testcase name="Responde 403 (escalamiento de privilegios)" time="0.004" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp07EditorNoPuedeCrearUsuariosConRolAdministrador">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-07] Editor no puede crear usuarios con rol administrador.]]>
+        <![CDATA[Test description: Responde 403 (escalamiento de privilegios).]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 201
+   at Object.eval sandbox-script.js:1:36).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13a] Empresa B no ve clientes de empresa A (control existente)" id="5ba77ddb-a122-49b6-911a-a4e2c078e5a0" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Responde 403/404 a recurso de otra empresa" time="0.003" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp13AEmpresaBNoVeClientesDeEmpresaAControlExistente"/>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13b] Empresa B no puede leer contratos de empresa A" id="7127b8a7-3027-45ce-8af1-bae920746681" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.001">
+    <testcase name="Responde 403/404 a recurso de otra empresa (RB-2)" time="0.001" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp13BEmpresaBNoPuedeLeerContratosDeEmpresaA">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13b] Empresa B no puede leer contratos de empresa A.]]>
+        <![CDATA[Test description: Responde 403/404 a recurso de otra empresa (RB-2).]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:38).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13c] Empresa B no puede descargar documentos de empresa A" id="e798b7bf-778f-4fc9-8f17-6b1d59770b02" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Responde 403/404 a documento de otra empresa (RB-2)" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp13CEmpresaBNoPuedeDescargarDocumentosDeEmpresaA">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13c] Empresa B no puede descargar documentos de empresa A.]]>
+        <![CDATA[Test description: Responde 403/404 a documento de otra empresa (RB-2).]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:39).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13d] Empresa B no puede leer datos de empresa A" id="7958b8e4-0f32-4afb-a564-9c969d47403a" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Responde 403/404 a datos de otra empresa" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp13DEmpresaBNoPuedeLeerDatosDeEmpresaA">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-13d] Empresa B no puede leer datos de empresa A.]]>
+        <![CDATA[Test description: Responde 403/404 a datos de otra empresa.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:40).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-19] Auditoría de empresa B no expone eventos de empresa A" id="5ff28143-189e-4b4a-a8f6-85d647355a5f" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="No contiene acciones de los usuarios admin/editor de la empresa A" time="0.002" classname="03SeguridadControlDeAccesoYAislamientoOwaspA01Cp19AuditoriaDeEmpresaBNoExponeEventosDeEmpresaA">
+      <failure type="AssertionFailure" message="13 eventos de otra empresa expuestos: expected 13 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 03 Seguridad - Control de acceso y aislamiento (OWASP A01) / [CP-19] Auditoría de empresa B no expone eventos de empresa A.]]>
+        <![CDATA[Test description: No contiene acciones de los usuarios admin/editor de la empresa A.]]>
+        <![CDATA[Error message: 13 eventos de otra empresa expuestos: expected 13 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: 13 eventos de otra empresa expuestos: expected 13 to deeply equal +0
+   at Object.eval sandbox-script.js:1:41).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23a] Cabeceras de seguridad HTTP presentes" id="72afb3e4-f54b-438e-bbf1-0b68b3dbdb87" timestamp="2026-12-07T19:07:58.487Z" tests="4" failures="4" errors="0" time="0.001">
+    <testcase name="X-Content-Type-Options: nosniff" time="0.001" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp23ACabecerasDeSeguridadHttpPresentes">
+      <failure type="AssertionFailure" message="expected undefined to deeply equal 'nosniff'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23a] Cabeceras de seguridad HTTP presentes.]]>
+        <![CDATA[Test description: X-Content-Type-Options: nosniff.]]>
+        <![CDATA[Error message: expected undefined to deeply equal 'nosniff'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to deeply equal 'nosniff'
+   at Object.eval sandbox-script.js:1:42).]]>
+      </failure>
+    </testcase>
+    <testcase name="Content-Security-Policy definida" time="0.001" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp23ACabecerasDeSeguridadHttpPresentes">
+      <failure type="AssertionFailure" message="expected false to be true">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23a] Cabeceras de seguridad HTTP presentes.]]>
+        <![CDATA[Test description: Content-Security-Policy definida.]]>
+        <![CDATA[Error message: expected false to be true.]]>
+        <![CDATA[Stacktrace: AssertionError: expected false to be true
+   at Object.eval sandbox-script.js:2:42).]]>
+      </failure>
+    </testcase>
+    <testcase name="Strict-Transport-Security definida (HSTS)" time="0.001" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp23ACabecerasDeSeguridadHttpPresentes">
+      <failure type="AssertionFailure" message="expected false to be true">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23a] Cabeceras de seguridad HTTP presentes.]]>
+        <![CDATA[Test description: Strict-Transport-Security definida (HSTS).]]>
+        <![CDATA[Error message: expected false to be true.]]>
+        <![CDATA[Stacktrace: AssertionError: expected false to be true
+   at Object.eval sandbox-script.js:3:42).]]>
+      </failure>
+    </testcase>
+    <testcase name="No revela tecnología (sin X-Powered-By)" time="0.001" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp23ACabecerasDeSeguridadHttpPresentes">
+      <failure type="AssertionFailure" message="expected true to be false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23a] Cabeceras de seguridad HTTP presentes.]]>
+        <![CDATA[Test description: No revela tecnología (sin X-Powered-By).]]>
+        <![CDATA[Error message: expected true to be false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to be false
+   at Object.eval sandbox-script.js:4:42).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23b] CORS no acepta orígenes arbitrarios" id="afbcb4e6-c0ad-4dbf-b977-4386bc2db5df" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.001">
+    <testcase name="Access-Control-Allow-Origin no es * ni el origen atacante" time="0.001" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp23BCorsNoAceptaOrigenesArbitrarios">
+      <failure type="AssertionFailure" message="ACAO = *: expected true to be false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-23b] CORS no acepta orígenes arbitrarios.]]>
+        <![CDATA[Test description: Access-Control-Allow-Origin no es * ni el origen atacante.]]>
+        <![CDATA[Error message: ACAO = *: expected true to be false.]]>
+        <![CDATA[Stacktrace: AssertionError: ACAO = *: expected true to be false
+   at Object.eval sandbox-script.js:1:43).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-24] Errores no exponen detalles internos (SQL/stack)" id="729415b8-413c-4d5b-acb9-fbca9f1bc135" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Respuesta sin mensajes del motor de base de datos" time="0.002" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp24ErroresNoExponenDetallesInternosSqlStack">
+      <failure type="AssertionFailure" message="expected '{&quot;error&quot;:&quot;Error al obtener cliente&quot;,&quot;…' not to match /invalid input syntax|syntax error|postgres|pg_|at .*\.js/i">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-24] Errores no exponen detalles internos (SQL/stack).]]>
+        <![CDATA[Test description: Respuesta sin mensajes del motor de base de datos.]]>
+        <![CDATA[Error message: expected '{"error":"Error al obtener cliente","…' not to match /invalid input syntax|syntax error|postgres|pg_|at .*\.js/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '{"error":"Error al obtener cliente","…' not to match /invalid input syntax|syntax error|postgres|pg_|at .*\.js/i
+   at Object.eval sandbox-script.js:1:44).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-15] Carga de archivo no permitido (.exe) es rechazada" id="24a7fd2c-ed34-4dbf-9e60-c7fb560ab328" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.011">
+    <testcase name="Responde 400/415 (RF-5.2: solo PDF, DOC, PPT, JPG, PNG)" time="0.011" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp15CargaDeArchivoNoPermitidoExeEsRechazada">
+      <failure type="AssertionFailure" message="expected 201 to be one of [ 400, 415 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-15] Carga de archivo no permitido (.exe) es rechazada.]]>
+        <![CDATA[Test description: Responde 400/415 (RF-5.2: solo PDF, DOC, PPT, JPG, PNG).]]>
+        <![CDATA[Error message: expected 201 to be one of [ 400, 415 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 201 to be one of [ 400, 415 ]
+   at Object.eval sandbox-script.js:1:45).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-24b] Documentación Swagger no expuesta públicamente en producción" id="eddc20d2-78bf-459c-8142-9a89db9385cb" timestamp="2026-12-07T19:07:58.487Z" tests="1" failures="1" errors="0" time="0.004">
+    <testcase name="/docs responde 401/403/404 con NODE_ENV=production" time="0.004" classname="04SeguridadConfiguracionErroresYArchivosOwaspA04A05Cp24BDocumentacionSwaggerNoExpuestaPublicamenteEnProduccion">
+      <failure type="AssertionFailure" message="Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 04 Seguridad - Configuración, errores y archivos (OWASP A04/A05) / [CP-24b] Documentación Swagger no expuesta públicamente en producción.]]>
+        <![CDATA[Test description: /docs responde 401/403/404 con NODE_ENV=production.]]>
+        <![CDATA[Error message: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ].]]>
+        <![CDATA[Stacktrace: AssertionError: Se esperaba 401/403/404 y se obtuvo 200: expected 200 to be one of [ 401, 403, 404 ]
+   at Object.eval sandbox-script.js:1:46).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="05 Rendimiento por petición (NFR-PERF-1 &lt; 300 ms) / [CP-27a] GET / (salud de la API)" id="26aee135-a077-483a-ba44-1ce015539552" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="Responde HTTP 200" time="0.001" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27AGetSaludDeLaApi"/>
+    <testcase name="Tiempo de respuesta &lt; 300 ms (NFR-PERF-1)" time="0.001" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27AGetSaludDeLaApi"/>
+  </testsuite>
+  <testsuite name="05 Rendimiento por petición (NFR-PERF-1 &lt; 300 ms) / [CP-27b] POST /autenticacion/login" id="a9e6370f-b211-4344-be6d-38e23e26e89d" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="1" errors="0" time="4.008">
+    <testcase name="Responde HTTP 200" time="4.008" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27BPostAutenticacionLogin"/>
+    <testcase name="Tiempo de respuesta &lt; 300 ms (NFR-PERF-1)" time="4.008" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27BPostAutenticacionLogin">
+      <failure type="AssertionFailure" message="expected 4008 to be below 300">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 05 Rendimiento por petición (NFR-PERF-1 < 300 ms) / [CP-27b] POST /autenticacion/login.]]>
+        <![CDATA[Test description: Tiempo de respuesta < 300 ms (NFR-PERF-1).]]>
+        <![CDATA[Error message: expected 4008 to be below 300.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 4008 to be below 300
+   at Object.eval sandbox-script.js:2:48).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="05 Rendimiento por petición (NFR-PERF-1 &lt; 300 ms) / [CP-27c] GET /clientes" id="b6379e78-f81a-4a1a-bd71-246c30b18709" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="1" errors="0" time="4.006">
+    <testcase name="Responde HTTP 200" time="4.006" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27CGetClientes"/>
+    <testcase name="Tiempo de respuesta &lt; 300 ms (NFR-PERF-1)" time="4.006" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27CGetClientes">
+      <failure type="AssertionFailure" message="expected 4006 to be below 300">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 05 Rendimiento por petición (NFR-PERF-1 < 300 ms) / [CP-27c] GET /clientes.]]>
+        <![CDATA[Test description: Tiempo de respuesta < 300 ms (NFR-PERF-1).]]>
+        <![CDATA[Error message: expected 4006 to be below 300.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 4006 to be below 300
+   at Object.eval sandbox-script.js:2:49).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="05 Rendimiento por petición (NFR-PERF-1 &lt; 300 ms) / [CP-27d] GET /contratos" id="56a921ff-ea33-4327-8091-4ca86fa0213d" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="1" errors="0" time="4.008">
+    <testcase name="Responde HTTP 200" time="4.008" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27DGetContratos"/>
+    <testcase name="Tiempo de respuesta &lt; 300 ms (NFR-PERF-1)" time="4.008" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27DGetContratos">
+      <failure type="AssertionFailure" message="expected 4008 to be below 300">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 05 Rendimiento por petición (NFR-PERF-1 < 300 ms) / [CP-27d] GET /contratos.]]>
+        <![CDATA[Test description: Tiempo de respuesta < 300 ms (NFR-PERF-1).]]>
+        <![CDATA[Error message: expected 4008 to be below 300.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 4008 to be below 300
+   at Object.eval sandbox-script.js:2:50).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="05 Rendimiento por petición (NFR-PERF-1 &lt; 300 ms) / [CP-27e] GET /metricas" id="5b061c36-d027-4dba-a3ed-5c7d90f75b71" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="1" errors="0" time="4.009">
+    <testcase name="Responde HTTP 200" time="4.009" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27EGetMetricas"/>
+    <testcase name="Tiempo de respuesta &lt; 300 ms (NFR-PERF-1)" time="4.009" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27EGetMetricas">
+      <failure type="AssertionFailure" message="expected 4009 to be below 300">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e41abd98-702b-42a7-9a95-efd6d9fa7aa7.]]>
+        <![CDATA[Collection name: Atlas EP5 - Pruebas automatizadas funcionales y de seguridad.]]>
+        <![CDATA[Request name: 05 Rendimiento por petición (NFR-PERF-1 < 300 ms) / [CP-27e] GET /metricas.]]>
+        <![CDATA[Test description: Tiempo de respuesta < 300 ms (NFR-PERF-1).]]>
+        <![CDATA[Error message: expected 4009 to be below 300.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 4009 to be below 300
+   at Object.eval sandbox-script.js:2:51).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="05 Rendimiento por petición (NFR-PERF-1 &lt; 300 ms) / [CP-27f] GET /clientes/:id" id="a4ee27af-7a78-4f30-8d9c-1e8efbff1280" timestamp="2026-12-07T19:07:58.487Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde HTTP 200" time="0.003" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27FGetClientesId"/>
+    <testcase name="Tiempo de respuesta &lt; 300 ms (NFR-PERF-1)" time="0.003" classname="05RendimientoPorPeticionNfrPerf1Lt300MsCp27FGetClientesId"/>
+  </testsuite>
+</testsuites>
